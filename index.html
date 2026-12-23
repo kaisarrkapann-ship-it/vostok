@@ -1,0 +1,560 @@
+
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Восток — Восточная и домашняя кухня</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            amber: {
+              450: '#f59e0b',
+              550: '#d97706'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .pattern-bg {
+      background-image: radial-gradient(circle at 2px 2px, rgba(217, 119, 6, 0.08) 1px, transparent 0);
+      background-size: 28px 28px;
+    }
+
+    .dark .pattern-bg {
+      background-image: radial-gradient(circle at 2px 2px, rgba(245, 158, 11, 0.07) 1px, transparent 0);
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col bg-stone-50 text-stone-900 dark:bg-stone-950 dark:text-stone-100 transition-colors duration-300 pattern-bg">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-stone-50/90 dark:bg-stone-950/90 border-b border-stone-200 dark:border-stone-800 transition-colors duration-300">
+    <div class="max-w-5xl mx-auto px-4 pt-4 pb-3">
+
+      <div class="flex items-center justify-between gap-3 mb-3">
+
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-500 to-amber-600 flex items-center justify-center shadow-lg shadow-amber-500/20 text-white shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+              <path d="M19 3v4"/>
+              <path d="M21 5h-4"/>
+            </svg>
+          </div>
+
+          <div>
+            <h1 class="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-stone-900 dark:text-amber-50 leading-none">
+              Восток
+            </h1>
+            <p class="text-xs sm:text-sm text-stone-500 dark:text-stone-400 mt-1">
+              Восточная и домашняя кухня • Меню (72 позиции)
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+
+          <button id="spicyFilterBtn" type="button" onclick="toggleSpicyFilter()"
+            class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 text-stone-700 dark:text-stone-300 hover:border-red-400 dark:hover:border-red-500 transition-all active:scale-95">
+            <span>🌶️</span>
+            <span class="hidden sm:inline">Только острое</span>
+          </button>
+
+          <button id="themeToggle" type="button" onclick="toggleTheme()" aria-label="Переключить тему"
+            class="p-2.5 rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 text-amber-600 dark:text-amber-400 hover:border-amber-400 transition-all active:scale-95">
+
+            <svg class="w-5 h-5 hidden dark:block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2"/>
+              <path d="M12 20v2"/>
+              <path d="m4.93 4.93 1.41 1.41"/>
+              <path d="m17.66 17.66 1.41 1.41"/>
+              <path d="M2 12h2"/>
+              <path d="M20 12h2"/>
+              <path d="m6.34 17.66-1.41 1.41"/>
+              <path d="m19.07 4.93-1.41 1.41"/>
+            </svg>
+
+            <svg class="w-5 h-5 block dark:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+
+          </button>
+        </div>
+      </div>
+
+      <!-- SEARCH -->
+      <div class="relative mb-3">
+        <svg class="w-5 h-5 absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/>
+          <path d="m21 21-4.3-4.3"/>
+        </svg>
+
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Поиск по названию или категории (лагман, плов, супы...)"
+          oninput="renderMenu()"
+          class="w-full pl-11 pr-10 py-2.5 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 text-sm sm:text-base text-stone-900 dark:text-stone-100 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500 transition-all"
+        />
+
+        <button id="clearSearchBtn" type="button" onclick="clearSearch()" aria-label="Очистить поиск"
+          class="hidden absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-full text-stone-400 hover:text-stone-600 dark:hover:text-stone-200">
+          <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path d="M18 6 6 18"/>
+            <path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- CATEGORY TABS -->
+      <nav id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" aria-label="Категории меню">
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="flex-1 w-full max-w-5xl mx-auto px-4 py-6">
+
+    <div id="resultsMeta" class="flex items-center justify-between mb-5 text-sm text-stone-500 dark:text-stone-400">
+      <span id="resultsCount">Показано блюд: 72</span>
+
+      <button id="resetFiltersBtn" type="button" onclick="resetFilters()"
+        class="hidden text-amber-600 dark:text-amber-400 hover:underline font-medium">
+        Сбросить фильтры
+      </button>
+    </div>
+
+    <div id="menuContainer" class="space-y-8"></div>
+
+    <!-- EMPTY STATE -->
+    <div id="emptyState" class="hidden text-center py-16 px-4 animate-fade-in">
+
+      <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-stone-200/70 dark:bg-stone-800/70 flex items-center justify-center text-3xl">
+        🍽️
+      </div>
+
+      <h3 class="text-lg font-semibold mb-1">Ничего не найдено</h3>
+
+      <p class="text-sm text-stone-500 dark:text-stone-400 mb-4">
+        Попробуйте изменить запрос или сбросить фильтр «Только острое»
+      </p>
+
+      <button type="button" onclick="resetFilters()"
+        class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-stone-950 font-semibold text-sm transition-colors">
+        Показать все блюда
+      </button>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="max-w-5xl w-full mx-auto px-4 py-8 text-center text-xs text-stone-500 dark:text-stone-400 border-t border-stone-200/70 dark:border-stone-800/70">
+    <p>Цены предоставлены владельцем фирмы и не являются публичной офертой</p>
+  </footer>
+
+  <script>
+
+    // MENU DATA
+    const MENU_ITEMS = [
+
+      // ВТОРЫЕ БЛЮДА
+      { id: 1, category: 'Вторые блюда', name: 'Бризоль с гарниром', weight: '', price: 1700, spicy: false },
+      { id: 2, category: 'Вторые блюда', name: 'Манты порция 5шт', weight: '5 шт.', price: 1900, spicy: false },
+      { id: 3, category: 'Вторые блюда', name: 'Манты 1шт', weight: '1 шт.', price: 380, spicy: false },
+      { id: 4, category: 'Вторые блюда', name: 'Котлеты с гарниром пол порций', weight: '275гр.', price: 1300, spicy: false },
+      { id: 5, category: 'Вторые блюда', name: 'Котлеты с гарниром порция', weight: '350гр.', price: 1800, spicy: false },
+      { id: 6, category: 'Вторые блюда', name: 'Чахохбили с гарниром (курица) пол порций', weight: '400гр.', price: 1750, spicy: false },
+      { id: 7, category: 'Вторые блюда', name: 'Чахохбили с гарниром (курица) порция', weight: '500гр.', price: 2050, spicy: false },
+      { id: 8, category: 'Вторые блюда', name: 'Бифштекс с гарниром пол порций', weight: '310гр.', price: 1450, spicy: false },
+      { id: 9, category: 'Вторые блюда', name: 'Бифштекс с гарниром порция', weight: '440гр.', price: 1900, spicy: false },
+      { id: 10, category: 'Вторые блюда', name: 'Манты жаренные 5шт', weight: '5 шт.', price: 2000, spicy: false },
+      { id: 11, category: 'Вторые блюда', name: 'Бефстроганов с гарниром (куриное филе) пол порций', weight: '290гр.', price: 1450, spicy: false },
+      { id: 12, category: 'Вторые блюда', name: 'Бефстроганов порция (куриное филе)', weight: '360гр.', price: 1650, spicy: false },
+      { id: 13, category: 'Вторые блюда', name: 'Плов праздничный пол порций', weight: '250гр.', price: 1700, spicy: false },
+      { id: 14, category: 'Вторые блюда', name: 'Плов праздничный порция', weight: '350гр.', price: 2000, spicy: false },
+      { id: 15, category: 'Вторые блюда', name: 'Пельмени жаренные', weight: '', price: 2300, spicy: false },
+      { id: 16, category: 'Вторые блюда', name: 'Казан кебаб из курицы с картошкой', weight: '', price: 2500, spicy: false },
+      { id: 17, category: 'Вторые блюда', name: 'Мясо с фри', weight: '300гр.', price: 2900, spicy: false },
+      { id: 18, category: 'Вторые блюда', name: 'Мясо по тайски', weight: '350гр.', price: 2300, spicy: false },
+      { id: 19, category: 'Вторые блюда', name: 'Мясо по пекински (острое)', weight: '350гр.', price: 2300, spicy: true },
+      { id: 20, category: 'Вторые блюда', name: 'Куриное филе с овощами', weight: '', price: 2300, spicy: false },
+      { id: 21, category: 'Вторые блюда', name: 'Мясо с овощами', weight: '350гр.', price: 2400, spicy: false },
+      { id: 22, category: 'Вторые блюда', name: 'Казан кебаб из говядины с гарниром', weight: '', price: 3600, spicy: false },
+      { id: 23, category: 'Вторые блюда', name: 'Бешбармак (конина)', weight: '500гр.', price: 3600, spicy: false },
+      { id: 24, category: 'Вторые блюда', name: 'Фрикасе с гарниром', weight: '', price: 2600, spicy: false },
+      { id: 25, category: 'Вторые блюда', name: 'Паста Альфредо фетучине', weight: '500гр.', price: 2600, spicy: false },
+
+      // ЛАГМАНЫ
+      { id: 26, category: 'Лагманы', name: 'Гуйру лагман', weight: '450гр.', price: 2000, spicy: false },
+      { id: 27, category: 'Лагманы', name: 'Цомян лагман', weight: '400гр.', price: 2000, spicy: false },
+      { id: 28, category: 'Лагманы', name: 'Ганфан лагман', weight: '450гр.', price: 2000, spicy: false },
+      { id: 29, category: 'Лагманы', name: 'Суйру лагман', weight: '450гр.', price: 2100, spicy: false },
+      { id: 30, category: 'Лагманы', name: 'Динь-Динь лагман', weight: '400гр.', price: 2100, spicy: false },
+      { id: 31, category: 'Лагманы', name: 'Тока лагман (курица)', weight: '450гр.', price: 2000, spicy: false },
+
+      // ЗАВТРАКИ
+      { id: 32, category: 'Завтраки', name: 'Каша пшенная', weight: '0,45', price: 850, spicy: false },
+      { id: 33, category: 'Завтраки', name: 'Каша рисовая', weight: '0,45', price: 850, spicy: false },
+      { id: 34, category: 'Завтраки', name: 'Каша овсяная', weight: '0,45', price: 850, spicy: false },
+      { id: 35, category: 'Завтраки', name: 'Каша манная', weight: '0,45', price: 850, spicy: false },
+      { id: 36, category: 'Завтраки', name: 'Яичная глазунья', weight: '', price: 850, spicy: false },
+      { id: 37, category: 'Завтраки', name: 'Яичница с помидорами с луком', weight: '', price: 950, spicy: false },
+      { id: 38, category: 'Завтраки', name: 'Яичница с колбасой', weight: '', price: 1100, spicy: false },
+      { id: 39, category: 'Завтраки', name: 'Омлет с колбасой', weight: '', price: 1100, spicy: false },
+      { id: 40, category: 'Завтраки', name: 'Яичница с колбасой, луком и помидорами', weight: '', price: 1200, spicy: false },
+
+      // САЛАТЫ
+      { id: 41, category: 'Салаты', name: 'Свекольный салат', weight: '200гр.', price: 650, spicy: false },
+      { id: 42, category: 'Салаты', name: 'Морковча', weight: '200гр.', price: 650, spicy: false },
+      { id: 43, category: 'Салаты', name: 'Винегрет', weight: '200гр.', price: 900, spicy: false },
+      { id: 44, category: 'Салаты', name: 'Аччик-чучук', weight: '200гр.', price: 1100, spicy: false },
+      { id: 45, category: 'Салаты', name: 'Свежий салат', weight: '200гр.', price: 1100, spicy: false },
+      { id: 46, category: 'Салаты', name: 'Оливье', weight: '200гр.', price: 1100, spicy: false },
+      { id: 47, category: 'Салаты', name: 'Малибу', weight: '200гр.', price: 1600, spicy: false },
+      { id: 48, category: 'Салаты', name: 'Цезарь', weight: '200гр.', price: 1500, spicy: false },
+      { id: 49, category: 'Салаты', name: 'Сельдь под шубой', weight: '200гр.', price: 1200, spicy: false },
+
+      // СУПЫ
+      { id: 50, category: 'Супы', name: 'Борщ пол порций', weight: '350мл.', price: 1200, spicy: false },
+      { id: 51, category: 'Супы', name: 'Борщ полная порция', weight: '500мл.', price: 1400, spicy: false },
+      { id: 52, category: 'Супы', name: 'Чечевичный суп пол порций', weight: '350мл.', price: 1100, spicy: false },
+      { id: 53, category: 'Супы', name: 'Чечевичный суп порция', weight: '500мл.', price: 1300, spicy: false },
+      { id: 54, category: 'Супы', name: 'Чучвара (классические пельмени) пол порций', weight: '350мл.', price: 1400, spicy: false },
+      { id: 55, category: 'Супы', name: 'Чучвара (классические пельмени) порция', weight: '500мл.', price: 1650, spicy: false },
+      { id: 56, category: 'Супы', name: 'Лапша по домашнему пол порций', weight: '350мл.', price: 1200, spicy: false },
+      { id: 57, category: 'Супы', name: 'Лапша по домашнему порция', weight: '500мл.', price: 1400, spicy: false },
+      { id: 58, category: 'Супы', name: 'Солянка пол порций', weight: '350мл.', price: 1400, spicy: false },
+      { id: 59, category: 'Супы', name: 'Солянка порция', weight: '500мл.', price: 1850, spicy: false },
+      { id: 60, category: 'Супы', name: 'Манпар острый пол порций', weight: '350мл.', price: 1450, spicy: true },
+      { id: 61, category: 'Супы', name: 'Манпар острый порция', weight: '500мл.', price: 1700, spicy: true },
+      { id: 62, category: 'Супы', name: 'Пельмени с овощами по дунгански (острый)', weight: '500мл.', price: 1900, spicy: true },
+      { id: 63, category: 'Супы', name: 'Сорпа говядина пол порций', weight: '350мл.', price: 1400, spicy: false },
+      { id: 64, category: 'Супы', name: 'Сорпа говядина порция', weight: '500мл.', price: 1600, spicy: false },
+      { id: 65, category: 'Супы', name: 'Лагман по домашнему пол порций', weight: '350мл.', price: 1450, spicy: false },
+      { id: 66, category: 'Супы', name: 'Лагман по домашнему порция', weight: '500мл.', price: 1700, spicy: false },
+      { id: 67, category: 'Супы', name: 'Нарын порция', weight: '500мл.', price: 2000, spicy: false },
+
+      // ГАРНИРЫ
+      { id: 68, category: 'Гарниры', name: 'Гречка', weight: '200гр.', price: 400, spicy: false },
+      { id: 69, category: 'Гарниры', name: 'Фри', weight: '150гр.', price: 750, spicy: false },
+
+      // ОСТАЛЬНОЕ
+      { id: 70, category: 'Остальное', name: 'Кимчи', weight: '200гр.', price: 650, spicy: true },
+      { id: 71, category: 'Остальное', name: 'Рис', weight: '200гр.', price: 400, spicy: false },
+      { id: 72, category: 'Остальное', name: 'Пюре', weight: '200гр.', price: 400, spicy: false }
+
+    ];
+
+    const CATEGORY_ORDER = [
+      'Все',
+      'Вторые блюда',
+      'Лагманы',
+      'Завтраки',
+      'Салаты',
+      'Супы',
+      'Гарниры',
+      'Остальное'
+    ];
+
+    let activeCategory = 'Все';
+    let onlySpicy = false;
+
+    // FORMAT PRICE
+    function formatPrice(num) {
+      return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₸';
+    }
+
+    // THEME
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+    }
+
+    // SPICY FILTER
+    function toggleSpicyFilter() {
+      onlySpicy = !onlySpicy;
+
+      const btn = document.getElementById('spicyFilterBtn');
+
+      btn.classList.toggle('bg-red-500', onlySpicy);
+      btn.classList.toggle('text-white', onlySpicy);
+      btn.classList.toggle('border-red-500', onlySpicy);
+      btn.classList.toggle('dark:bg-red-600', onlySpicy);
+      btn.classList.toggle('dark:border-red-600', onlySpicy);
+
+      btn.classList.toggle('bg-white', !onlySpicy);
+      btn.classList.toggle('dark:bg-stone-900', !onlySpicy);
+      btn.classList.toggle('text-stone-700', !onlySpicy);
+      btn.classList.toggle('dark:text-stone-300', !onlySpicy);
+
+      renderMenu();
+    }
+
+    // CLEAR SEARCH
+    function clearSearch() {
+      document.getElementById('searchInput').value = '';
+      renderMenu();
+    }
+
+    // RESET FILTERS
+    function resetFilters() {
+      activeCategory = 'Все';
+      onlySpicy = false;
+
+      document.getElementById('searchInput').value = '';
+
+      const btn = document.getElementById('spicyFilterBtn');
+
+      btn.classList.remove(
+        'bg-red-500',
+        'text-white',
+        'border-red-500',
+        'dark:bg-red-600',
+        'dark:border-red-600'
+      );
+
+      btn.classList.add(
+        'bg-white',
+        'dark:bg-stone-900',
+        'text-stone-700',
+        'dark:text-stone-300'
+      );
+
+      renderTabs();
+      renderMenu();
+    }
+
+    // RENDER CATEGORY TABS
+    function renderTabs() {
+      const container = document.getElementById('categoryTabs');
+
+      container.innerHTML = CATEGORY_ORDER.map(cat => {
+
+        const count = cat === 'Все'
+          ? MENU_ITEMS.length
+          : MENU_ITEMS.filter(i => i.category === cat).length;
+
+        const isActive = activeCategory === cat;
+
+        return `
+          <button
+            type="button"
+            onclick="selectCategory('${cat}')"
+            class="shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 active:scale-95 ${
+              isActive
+                ? 'bg-amber-500 text-stone-950 shadow-md shadow-amber-500/20'
+                : 'bg-white dark:bg-stone-900 text-stone-600 dark:text-stone-300 border border-stone-200 dark:border-stone-800 hover:border-amber-400/60'
+            }">
+
+            <span>${cat}</span>
+
+            <span class="px-1.5 py-0.5 rounded-md text-[11px] font-semibold ${
+              isActive
+                ? 'bg-stone-950/15 text-stone-950'
+                : 'bg-stone-100 dark:bg-stone-800 text-stone-500 dark:text-stone-400'
+            }">
+              ${count}
+            </span>
+
+          </button>
+        `;
+
+      }).join('');
+    }
+
+    // SELECT CATEGORY
+    function selectCategory(cat) {
+      activeCategory = cat;
+      renderTabs();
+      renderMenu();
+    }
+
+    // RENDER MENU
+    function renderMenu() {
+
+      const query = document
+        .getElementById('searchInput')
+        .value.trim()
+        .toLowerCase();
+
+      document
+        .getElementById('clearSearchBtn')
+        .classList.toggle('hidden', query.length === 0);
+
+      const filtered = MENU_ITEMS.filter(item => {
+
+        const matchesCat =
+          activeCategory === 'Все' ||
+          item.category === activeCategory;
+
+        const matchesSpicy =
+          !onlySpicy || item.spicy;
+
+        const matchesQuery =
+          !query ||
+          item.name.toLowerCase().includes(query) ||
+          item.category.toLowerCase().includes(query);
+
+        return matchesCat && matchesSpicy && matchesQuery;
+
+      });
+
+      // FIXED: RESULTS COUNT
+      document.getElementById('resultsCount').textContent =
+        `Показано блюд: ${filtered.length}`;
+
+      const hasFilters =
+        activeCategory !== 'Все' ||
+        onlySpicy ||
+        query.length > 0;
+
+      document
+        .getElementById('resetFiltersBtn')
+        .classList.toggle('hidden', !hasFilters);
+
+      const container = document.getElementById('menuContainer');
+      const emptyState = document.getElementById('emptyState');
+
+      // EMPTY STATE
+      if (filtered.length === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      // GROUP ITEMS
+      const groups = {};
+
+      for (const item of filtered) {
+        if (!groups[item.category]) {
+          groups[item.category] = [];
+        }
+
+        groups[item.category].push(item);
+      }
+
+      const catsToRender = CATEGORY_ORDER.filter(
+        c => c !== 'Все' && groups[c]
+      );
+
+      // RENDER SECTIONS
+      container.innerHTML = catsToRender.map(cat => {
+
+        const items = groups[cat];
+
+        return `
+          <section class="animate-fade-in">
+
+            <div class="flex items-center gap-2.5 mb-3.5">
+
+              <h2 class="font-serif text-xl sm:text-2xl font-bold text-stone-900 dark:text-amber-50">
+                ${cat}
+              </h2>
+
+              <span class="px-2 py-0.5 rounded-lg text-xs font-semibold bg-amber-500/15 text-amber-700 dark:text-amber-400">
+                ${items.length}
+              </span>
+
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+
+              ${items.map(item => `
+
+                <article class="flex items-center justify-between gap-4 p-4 rounded-2xl bg-white dark:bg-stone-900/90 border border-stone-200/80 dark:border-stone-800 hover:border-amber-400/60 dark:hover:border-amber-500/40 shadow-sm hover:shadow-md transition-all duration-200">
+
+                  <div class="min-w-0 flex-1">
+
+                    <div class="flex flex-wrap items-center gap-2">
+
+                      <h3 class="font-medium text-sm sm:text-base text-stone-900 dark:text-stone-100 leading-snug">
+                        ${item.name}
+                      </h3>
+
+                      ${
+                        item.spicy
+                          ? `<span title="Острое блюдо" class="shrink-0 inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-red-100 dark:bg-red-500/20 text-red-700 dark:text-red-400">🌶️ Острое</span>`
+                          : ''
+                      }
+
+                    </div>
+
+                    ${
+                      item.weight
+                        ? `<p class="text-xs text-stone-500 dark:text-stone-400 mt-1">${item.weight}</p>`
+                        : ''
+                    }
+
+                  </div>
+
+                  <span class="shrink-0 text-base sm:text-lg font-bold text-amber-600 dark:text-amber-400 whitespace-nowrap">
+                    ${formatPrice(item.price)}
+                  </span>
+
+                </article>
+
+              `).join('')}
+
+            </div>
+
+          </section>
+        `;
+
+      }).join('');
+
+    }
+
+    // INITIALIZE
+    renderTabs();
+    renderMenu();
+
+  </script>
+
+</body>
+</html>
